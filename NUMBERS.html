@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pick a Number Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            border: 2px solid #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+            background-color: #f0f0f0;
+        }
+
+        .taken {
+            background-color: lightgreen;
+            cursor: not-allowed;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Pick a Number (1 - 12)</h2>
+
+    <input type="text" id="username" placeholder="Enter your name">
+    <button onclick="resetChoice()">Change My Selection</button>
+
+    <div class="container" id="numberContainer"></div>
+
+<script>
+    const container = document.getElementById("numberContainer");
+    let selectedBox = null;
+
+    // Create boxes 1 - 12
+    for (let i = 1; i <= 12; i++) {
+        const box = document.createElement("div");
+        box.classList.add("box");
+        box.innerText = i;
+        box.dataset.number = i;
+        box.addEventListener("click", () => selectNumber(box));
+        container.appendChild(box);
+    }
+
+    function selectNumber(box) {
+        const name = document.getElementById("username").value.trim();
+
+        if (name === "") {
+            alert("Please enter your name first!");
+            return;
+        }
+
+        if (box.classList.contains("taken")) {
+            alert("This number is already taken!");
+            return;
+        }
+
+        // Remove previous selection
+        if (selectedBox) {
+            selectedBox.classList.remove("taken");
+            selectedBox.innerText = selectedBox.dataset.number;
+        }
+
+        box.classList.add("taken");
+        box.innerText = name;
+        selectedBox = box;
+    }
+
+    function resetChoice() {
+        if (selectedBox) {
+            selectedBox.classList.remove("taken");
+            selectedBox.innerText = selectedBox.dataset.number;
+            selectedBox = null;
+        }
+    }
+</script>
+
+</body>
+</html>
